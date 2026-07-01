@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="{{ASSET_PREFIX}}assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav">
+    <a class="site-title" href="{{ASSET_PREFIX}}index.html">My Blog</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="다크모드 전환">
+      <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+    </button>
+  </nav>
+</header>
+
+<main class="site-main">
+{{CONTENT}}
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 My Blog</p>
+</footer>
+
+<script src="{{ASSET_PREFIX}}assets/js/theme.js" defer></script>
+{{EXTRA_SCRIPT}}
+</body>
+</html>
