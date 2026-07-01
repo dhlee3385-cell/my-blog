@@ -16,10 +16,13 @@
 </script>
 <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/css/style.css">
 </head>
-<body>
+<body class="{{PAGE_CLASS}}">
 <header class="site-header">
   <nav class="site-nav">
-    <a class="site-title" href="{{ASSET_PREFIX}}index.html">My Blog</a>
+    <a class="site-title" href="{{ASSET_PREFIX}}index.html">
+      <span class="site-title-main">MY_BLOG</span>
+      <span class="site-title-sub">// markdown to static</span>
+    </a>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="다크모드 전환">
       <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
     </button>
@@ -31,7 +34,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>&copy; 2026 My Blog</p>
+  <p>&copy; 2026 My Blog<span class="footer-cursor" aria-hidden="true">_</span></p>
 </footer>
 
 <script src="{{ASSET_PREFIX}}assets/js/theme.js" defer></script>

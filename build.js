@@ -293,6 +293,7 @@ function build() {
       : '';
 
     const content =
+      '<a class="back-link" href="../index.html">&larr; 목록으로</a>' +
       '<article class="post">' +
       `<h1 class="post-title">${escapeHtml(post.title)}</h1>` +
       `<p class="post-date">${escapeHtml(post.date)}</p>` +
@@ -305,6 +306,7 @@ function build() {
       ASSET_PREFIX: '../',
       CONTENT: content,
       EXTRA_SCRIPT: '',
+      PAGE_CLASS: 'page-post',
     });
 
     fs.writeFileSync(path.join(DIST_DIR, 'posts', `${post.slug}.html`), html);
@@ -312,7 +314,10 @@ function build() {
 
   const embeddedJson = JSON.stringify(metaList).replace(/</g, '\\u003c');
   const listContent =
-    '<h1>글 목록</h1>' +
+    '<section class="hero">' +
+    '<h1 class="hero-title">글 목록</h1>' +
+    '<p class="hero-sub">마크다운으로 쓰고, 정적 HTML로 굽습니다.</p>' +
+    '</section>' +
     '<div id="tag-filter-bar" class="tag-filter-bar"></div>' +
     '<ul id="post-list" class="post-list"></ul>' +
     `<script type="application/json" id="posts-data">${embeddedJson}</script>`;
@@ -322,6 +327,7 @@ function build() {
     ASSET_PREFIX: '',
     CONTENT: listContent,
     EXTRA_SCRIPT: '<script src="assets/js/tag-filter.js" defer></script>',
+    PAGE_CLASS: 'page-index',
   });
 
   fs.writeFileSync(path.join(DIST_DIR, 'index.html'), indexHtml);
